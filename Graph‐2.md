@@ -1,7 +1,7 @@
 # Detect Cycle in a Directed Graph
 <img width="931" alt="1" src="https://github.com/anwarseu/Graph-PS/assets/16984558/117bb806-869f-41a6-95f4-39e77e30be74">
 <img width="1128" alt="2" src="https://github.com/anwarseu/Graph-PS/assets/16984558/f79eb075-f4d0-41a1-a39a-39699f0aad1c">
-[3](https://github.com/anwarseu/Graph-PS/assets/16984558/460b94c7-11ba-4a8a-a4ed-9bd4cf37976e)
+<img width="1000" alt="3" src="https://github.com/anwarseu/Graph-PS/assets/16984558/460b94c7-11ba-4a8a-a4ed-9bd4cf37976e">
 
 ```kotlin
 class Graph(private val numberOfVertices: Int) {
