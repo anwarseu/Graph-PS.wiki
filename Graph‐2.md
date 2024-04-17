@@ -72,3 +72,57 @@ fun main() {
 ```
 
 # Detect Cycle in an Undirected Graph | Graph Coloring Method
+
+<img width="1187" alt="4" src="https://github.com/anwarseu/Graph-PS/assets/16984558/bda9d3b1-01c1-4bb6-a025-84a469f1d21d">
+<img width="1159" alt="5" src="https://github.com/anwarseu/Graph-PS/assets/16984558/62fbeaca-495a-4547-b435-ec6d2f032053">
+
+```kotlin
+class Graph(private val V: Int) {
+    private val adj: MutableList<MutableList<Int>> = MutableList(V) { mutableListOf() }
+
+    fun addEdge(u: Int, v: Int) {
+        adj[u].add(v)
+        adj[v].add(u)
+    }
+
+    private fun isCyclicUtil(v: Int, visited: IntArray, parent: Int): Boolean {
+        visited[v] = 1 // Mark current vertex as visited and gray
+
+        // Recur for all vertices adjacent to this vertex
+        for (i in adj[v]) {
+            if (visited[i] == 0) {
+                if (isCyclicUtil(i, visited, v)) return true
+            } else if (i != parent) {
+                return true // If an adjacent is visited and not parent of current vertex, then there is a cycle.
+            }
+        }
+        visited[v] = 2 // Mark current vertex as black
+        return false
+    }
+
+    fun isCyclic(): Boolean {
+        val visited = IntArray(V) // 0: white, 1: gray, 2: black
+
+        // Call the recursive helper function to detect cycle in different DFS trees
+        for (u in 0 until V) {
+            if (visited[u] == 0 && isCyclicUtil(u, visited, -1))
+                return true
+        }
+        return false
+    }
+}
+
+fun main() {
+    val g = Graph(4)
+    g.addEdge(0, 1)
+    g.addEdge(1, 2)
+    g.addEdge(2, 3)
+    g.addEdge(3, 0)
+
+    if (g.isCyclic())
+        println("Graph contains cycle")
+    else
+        println("Graph doesn't contain cycle")
+}
+```
+
